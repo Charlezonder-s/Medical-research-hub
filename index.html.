@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Research Hub</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #f4f8fc; color: #183047; }
+  header { background: #123b60; color: white; padding: 22px; text-align: center; }
+  nav { background: #0b2c48; padding: 14px; text-align: center; }
+  nav a { color: white; margin: 0 12px; text-decoration: none; }
+  .hero { text-align: center; padding: 65px 20px; background: #e1f0fb; }
+  .hero h1 { font-size: 36px; }
+  .hero p { max-width: 650px; margin: 20px auto; line-height: 1.6; }
+  .container { max-width: 1050px; margin: auto; padding: 40px 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 3px 12px #0001; }
+  .card h3 { color: #1263a0; }
+  .quiz { background: white; padding: 25px; border-radius: 12px; }
+  button { background: #1263a0; color: white; border: 0; padding: 12px 18px; border-radius: 7px; cursor: pointer; margin: 5px; }
+  button:hover { background: #084675; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #ffbf47; outline-offset: 3px; }
+  #feedback { font-weight: bold; min-height: 25px; }
+  footer { text-align: center; background: #123b60; color: white; padding: 25px; }
+</style>
+</head>
+<body>
+<header>
+  <h2>🩺 Medical Research Hub</h2>
+  <p>Free medical education for everyone</p>
+</header>
+<nav>
+  <a href="#about">About</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+<section class="hero" id="about">
+  <h1>Learn. Practice. Improve.</h1>
+  <p>A free, open-source educational platform for medical and nursing students, healthcare professionals, and lifelong learners.</p>
+  <p>Explore healthcare topics, test your knowledge, and keep improving your skills.</p>
+</section>
+<main class="container">
+  <section id="subjects">
+    <h2>Explore Medical Subjects</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>🦠 Microbiology</h3>
+        <p>Explore bacteria, viruses, fungi, and infectious diseases.</p>
+      </div>
+      <div class="card">
+        <h3>🧼 Infection Prevention</h3>
+        <p>Learn about hygiene, infection control, and patient safety.</p>
+      </div>
+      <div class="card">
+        <h3>❤️ Anatomy & Physiology</h3>
+        <p>Discover how the human body is structured and functions.</p>
+      </div>
+      <div class="card">
+        <h3>💊 Pharmacology</h3>
+        <p>Explore medicines, their effects, and safe medication practices.</p>
+      </div>
+    </div>
+  </section>
+  <section id="quiz" style="margin-top:50px">
+    <h2>Test Your Knowledge</h2>
+    <div class="quiz">
+      <p><strong>Question:</strong> What is the most important routine measure to prevent the spread of infections in healthcare settings?</p>
+      <button type="button" onclick="answer(false)">Wearing a mask at all times</button>
+      <button type="button" onclick="answer(true)">Proper hand hygiene</button>
+      <button type="button" onclick="answer(false)">Taking antibiotics regularly</button>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Medical Research Hub | Free and open-source education</p>
+  <p>Educational content only. Not a substitute for professional medical advice.</p>
+</footer>
+<script>
+function answer(correct) {
+  document.getElementById("feedback").textContent = correct
+    ? "✅ Correct! Hand hygiene is a key measure in preventing healthcare-associated infections."
+    : "❌ Not quite. Proper hand hygiene is the correct answer.";
+}
+</script>
+</body>
+</html>
